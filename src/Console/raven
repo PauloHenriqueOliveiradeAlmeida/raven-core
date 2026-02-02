@@ -1,0 +1,15 @@
+#!/usr/bin/env php
+<?php
+
+require __DIR__ . '/../../vendor/autoload.php';
+use Raven\Console\Console;
+use Raven\Support\Stream;
+
+$providedArgs = Stream::of($argv)->slice(1);
+$command = $providedArgs->first();
+$configs = $providedArgs->slice(1);
+
+$args = $configs->filter(fn(string $arg) => !str_contains('--', $arg));
+$options = $configs->filter(fn(string $arg) => str_contains('--', $arg))->map(fn(string $arg) => substr($arg, 2));
+
+new Console()->run($command, $args->toArray(), $options->toArray());
